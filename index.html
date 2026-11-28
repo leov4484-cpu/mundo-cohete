@@ -27,6 +27,18 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
     .card { background: var(--card); border: 1px solid #252a3a; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
     .card img { width: 100%; height: 180px; object-fit: cover; background: #1c2030; }
+    .card-img-wrap { position: relative; width: 100%; height: 185px; background: #1c2030; cursor: zoom-in; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .effect-btn { position: absolute; bottom: 10px; right: 10px; background: #ffcc00; color: #000; border: none; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 900; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.6); }
+    .fx-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 150; align-items: center; justify-content: center; padding: 1rem; }
+    .fx-modal.open { display: flex; }
+    .fx-box { background: #131620; border: 1px solid #333; border-radius: 14px; max-width: 480px; width: 100%; overflow: hidden; }
+    .fx-head { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.2rem; border-bottom: 1px solid #222; }
+    .fx-media { background: #000; display: flex; justify-content: center; align-items: center; max-height: 65vh; }
+    .fx-media img, .fx-media video { width: 100%; max-height: 65vh; object-fit: contain; }
+    .fx-tabs { display: flex; justify-content: center; gap: 0.6rem; padding: 0.8rem; background: #0d0f17; }
+    .fx-tab { background: #262b3d; color: #fff; border: 1px solid #444; padding: 0.45rem 1rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .fx-tab.active { background: #ff5500; border-color: #ff5500; }
     .card-body { padding: 1.2rem; display: flex; flex-direction: column; flex-grow: 1; }
     .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
     .card-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.2rem; flex-grow: 1; }
@@ -107,6 +119,16 @@
     </div>
   </div>
   <div class="toast" id="toast">Agregado al carrito</div>
+    <div class="fx-modal" id="fxModal" onclick="if(event.target===this) closeFx()">
+    <div class="fx-box">
+      <div class="fx-head">
+        <strong id="fxTitle" style="color:#ffcc00;">Vista previa</strong>
+        <button class="close-btn" onclick="closeFx()">✕</button>
+      </div>
+      <div class="fx-media" id="fxMedia"></div>
+      <div class="fx-tabs" id="fxTabs"></div>
+    </div>
+    </div>
     <div id="vid-modal" onclick="cerrarVid()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:300; align-items:center; justify-content:center; padding:1rem;">
     <div onclick="event.stopPropagation()" style="background:#131620; border:2px solid #ff5500; border-radius:14px; max-width:450px; width:100%; overflow:hidden;">
       <div style="display:flex; justify-content:space-between; align-items:center; padding:0.8rem 1rem; border-bottom:1px solid #252a3a;">
