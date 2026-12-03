@@ -208,12 +208,20 @@
             <img src="${item.f}" onerror="this.src='${RESP}'" onclick="verImg(${i})" style="display:block; cursor:pointer;">
             ${item.v ? `<button onclick="verVid(${i})" style="position:absolute; bottom:10px; right:10px; background:rgba(0,0,0,0.88); color:#ffcc00; border:1px solid #ffcc00; padding:0.4rem 0.85rem; border-radius:50px; font-weight:800; font-size:0.8rem; cursor:pointer;">&#9654; Ver muestra</button>` : ''}
          </div>
-                    <div class="card-body">
+          <div class="card-body">
             <div class="card-title">${item.n}</div>
             <div class="card-desc">${item.d}</div>
             <div class="card-foot">
               <div>
-                <span class="price">$${item.p.toLocaleString('es-AR')}</span>
+                ${item.off ? `
+                  <div style="margin-bottom:2px;">
+                    <span style="background:#25D366; color:#000; font-size:0.72rem; font-weight:900; padding:2px 6px; border-radius:4px;">${item.off}% OFF</span>
+                    <span style="text-decoration:line-through; color:var(--muted); font-size:0.8rem; margin-left:4px;">$${item.p.toLocaleString('es-AR')}</span>
+                  </div>
+                  <span class="price">$${Math.round(item.p * (1 - item.off / 100)).toLocaleString('es-AR')}</span>
+                ` : `
+                  <span class="price">$${item.p.toLocaleString('es-AR')}</span>
+                `}
               </div>
               <button class="add-btn" onclick="add(${i})">+ Agregar</button>
             </div>
@@ -267,21 +275,28 @@
       if (ex.c <= 0) cart = cart.filter(x => x.i !== i);
       upd();
     }
+    function precioFinal(prod) {
+      return prod.off ? Math.round(prod.p * (1 - prod.off / 100)) : prod.p;
+    }
+        
+    function precioFinal(prod) {
+      return prod.off ? Math.round(prod.p * (1 - prod.off / 100)) : prod.p;
+    }
 
-            function upd() {
+    function upd() {
       const totalCant = cart.reduce((s, x) => s + x.c, 0);
       document.getElementById("count").innerText = totalCant;
-      const subtotal = cart.reduce((s, x) => s + (items.at(x.i).p * x.c), 0);
+      const subtotal = cart.reduce((s, x) => s + (precioFinal(items.at(x.i)) * x.c), 0);
       const promoBox = document.getElementById("promo-15");
 
       if (subtotal === 0) {
         promoBox.innerHTML = "";
       } else if (subtotal >= 200000) {
         const desc = Math.round(subtotal * 0.05);
-        promoBox.innerHTML = `<div style="background:rgba(37,211,102,0.15); border:1px solid #25D366; color:#25D366; padding:0.7rem; border-radius:8px; text-align:center; font-weight:800; font-size:0.88rem; margin-bottom:0.8rem;">🎉 ¡FELICITACIONES! Tenés un 5% OFF (-$${desc.toLocaleString('es-AR')})</div>`;
+        promoBox.innerHTML = `<div style="background:rgba(37,211,102,0.15); border:1px solid #25D366; color:#25D366; padding:0.7rem; border-radius:8px; text-align:center; font-weight:800; font-size:0.88rem; margin-bottom:0.8rem;">🎉 ¡FELICITACIONES! Tenés un 5% OFF extra (-$${desc.toLocaleString('es-AR')})</div>`;
       } else {
         const faltan = 200000 - subtotal;
-        promoBox.innerHTML = `<div style="background:rgba(255,204,0,0.12); border:1px solid #ffcc00; color:#ffcc00; padding:0.7rem; border-radius:8px; text-align:center; font-weight:700; font-size:0.85rem; margin-bottom:0.8rem;">🔥 Sumá $${faltan.toLocaleString('es-AR')} más y obtenés un 5% de descuento</div>`;
+        promoBox.innerHTML = `<div style="background:rgba(255,204,0,0.12); border:1px solid #ffcc00; color:#ffcc00; padding:0.7rem; border-radius:8px; text-align:center; font-weight:700; font-size:0.85rem; margin-bottom:0.8rem;">🔥 Sumá $${faltan.toLocaleString('es-AR')} más y obtenés un 5% de descuento extra</div>`;
       }
 
       const totFinal = subtotal >= 200000 ? Math.round(subtotal * 0.95) : subtotal;
@@ -291,11 +306,12 @@
 
       document.getElementById("cart-list").innerHTML = cart.length ? cart.map(x => {
         const prod = items.at(x.i);
+        const unit = precioFinal(prod);
         return `
         <div class="cart-item">
           <div>
-            <strong>${prod.n}</strong><br>
-            <span style="color:var(--gold);">$${(prod.p * x.c).toLocaleString('es-AR')}</span>
+            <strong>${prod.n}</strong> ${prod.off ? `<span style="color:#25D366; font-size:0.75rem; font-weight:bold;">(${prod.off}% OFF)</span>` : ''}<br>
+            <span style="color:var(--gold);">$${(unit * x.c).toLocaleString('es-AR')}</span>
           </div>
           <div>
             <button class="qty-btn" onclick="qty(${x.i}, -1)">-</button>
@@ -304,18 +320,18 @@
           </div>
         </div>`;
       }).join('') : '<p style="color:var(--muted); text-align:center; margin-top:2rem;">Tu carrito est&aacute; vac&iacute;o.</p>';
-            }
+    }
 
-    function toggleCart() { document.getElementById("modal").classList.toggle("open"); upd(); }
-
-        function enviarWA() {
+    function enviarWA() {
       if (!cart.length) return alert("Agregá productos primero");
       let m = "Hola *MUNDO COHETE*! Mi pedido:\n\n";
       cart.forEach(x => {
         const prod = items.at(x.i);
-        m += `• ${x.c}x ${prod.n} ($${prod.p.toLocaleString('es-AR')} c/u) = $${(prod.p * x.c).toLocaleString('es-AR')}\n`;
+        const unit = precioFinal(prod);
+        const tag = prod.off ? ` [${prod.off}% OFF]` : "";
+        m += `• ${x.c}x ${prod.n}${tag} ($${unit.toLocaleString('es-AR')} c/u) = $${(unit * x.c).toLocaleString('es-AR')}\n`;
       });
-      const subtotal = cart.reduce((s, x) => s + (items.at(x.i).p * x.c), 0);
+      const subtotal = cart.reduce((s, x) => s + (precioFinal(items.at(x.i)) * x.c), 0);
       if (subtotal >= 200000) {
         const desc = Math.round(subtotal * 0.05);
         const totFinal = subtotal - desc;
@@ -327,7 +343,7 @@
       }
       m += `\n\nCoordinamos envío a domicilio y pago.`;
       window.location.href = `whatsapp://send?phone=${TEL}&text=${encodeURIComponent(m)}`;
-        }
+    }
   </script>
 </body>
 </html>
