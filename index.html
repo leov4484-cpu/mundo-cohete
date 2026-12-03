@@ -191,9 +191,9 @@
     const YT_EMBED = "https:" + "//://youtube-nocookie.com";
     const YT_WATCH = "https:" + "//://youtube.com";
 
-    function getPrecio(base, cant) {
-      return cant >= 3 ? base : base + 1000;
-    }
+        function getPrecio(base, cant) {
+      return base;
+        }
 
     function norm(txt) {
       return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -208,14 +208,12 @@
             <img src="${item.f}" onerror="this.src='${RESP}'" onclick="verImg(${i})" style="display:block; cursor:pointer;">
             ${item.v ? `<button onclick="verVid(${i})" style="position:absolute; bottom:10px; right:10px; background:rgba(0,0,0,0.88); color:#ffcc00; border:1px solid #ffcc00; padding:0.4rem 0.85rem; border-radius:50px; font-weight:800; font-size:0.8rem; cursor:pointer;">&#9654; Ver muestra</button>` : ''}
          </div>
-          <div class="card-body">
-            <h3 class="card-title">${item.n}</h3>
-            <p class="card-desc">${item.d}</p>
-            <div style="font-size:0.8rem; color:#25D366; font-weight:700; margin-bottom:2px;">Llevando 3 o m&aacute;s:</div>
+                    <div class="card-body">
+            <div class="card-title">${item.n}</div>
+            <div class="card-desc">${item.d}</div>
             <div class="card-foot">
               <div>
                 <span class="price">$${item.p.toLocaleString('es-AR')}</span>
-                <div style="font-size:0.75rem; color:var(--muted);">1 o 2 unid.: $${(item.p + 1000).toLocaleString('es-AR')} c/u</div>
               </div>
               <button class="add-btn" onclick="add(${i})">+ Agregar</button>
             </div>
@@ -282,28 +280,25 @@
         const faltan = 15 - totalCant;
         promoBox.innerHTML = `<div style="background:rgba(255,204,0,0.12); border:1px solid #ffcc00; color:#ffcc00; padding:0.65rem; border-radius:8px; font-size:0.85rem; font-weight:600; text-align:center;">Llev&aacute;s <strong>${totalCant}</strong> ${totalCant === 1 ? 'art&iacute;culo' : 'art&iacute;culos'}. &iexcl;Sum&aacute; <strong>${faltan}</strong> m&aacute;s para acceder al <strong>PRECIO OFERTA</strong>!</div>`;
       }
-      const totRegular = cart.reduce((s, x) => s + ((items.at(x.i).p + 1000) * x.c), 0);
       const tot = cart.reduce((s, x) => s + (getPrecio(items.at(x.i).p, x.c) * x.c), 0);
-      document.getElementById("total").innerHTML = totRegular > tot ? `<span style="text-decoration:line-through; color:var(--muted); font-size:0.95rem; margin-right:8px;">$${totRegular.toLocaleString('es-AR')}</span><span style="color:var(--gold);">$${tot.toLocaleString('es-AR')}</span>` : `$${tot.toLocaleString('es-AR')}`;
+      document.getElementById("total").innerText = "$" + tot.toLocaleString('es-AR');
       document.getElementById("cart-list").innerHTML = cart.length ? cart.map(x => {
         const prod = items.at(x.i);
         const unit = getPrecio(prod.p, x.c);
-        const ahorro = (x.c >= 3 ? x.c : 3) * 1000;
-        const nota = x.c >= 3 ? '<span style="color:#25D366;font-size:0.75rem;">(&iexcl;Ahorraste $' + ahorro.toLocaleString('es-AR') + ' llevando 3 o m&aacute;s!)</span>' : '<span style="color:var(--muted);font-size:0.75rem;">(Sum&aacute; ' + (3 - x.c) + ' m&aacute;s y ahorr&aacute; $3.000 en total)</span>';
         return `
         <div class="cart-item">
           <div>
             <strong>${prod.n}</strong><br>
-            <span style="color:var(--gold)">$${(unit * x.c).toLocaleString('es-AR')}</span> <span style="font-size:0.8rem;color:#ccc;">($${unit.toLocaleString('es-AR')} c/u)</span><br>
-            ${nota}
+            <span style="color:var(--gold);">$${(unit * x.c).toLocaleString('es-AR')}</span>
           </div>
           <div>
-            <button class="qty-btn" onclick="qty(${x.i},-1)">-</button>
-            <span style="margin:0 6px">${x.c}</span>
-            <button class="qty-btn" onclick="qty(${x.i},1)">+</button>
+            <button class="qty-btn" onclick="qty(${x.i}, -1)">-</button>
+            <span style="margin:0 6px; font-weight:bold;">${x.c}</span>
+            <button class="qty-btn" onclick="qty(${x.i}, 1)">+</button>
           </div>
-        </div>
-      `}).join('') : '<p style="color:var(--muted);text-align:center;margin-top:2rem">Tu carrito est&aacute; vac&iacute;o.</p>';
+        </div>`;
+      }).join('') : '<p style="color:var(--muted); text-align:center; margin-top:2rem;">Tu carrito est&aacute; vac&iacute;o.</p>';
+          
     }
 
     function toggleCart() { document.getElementById("modal").classList.toggle("open"); upd(); }
