@@ -344,26 +344,12 @@
       m += `\n\nCoordinamos envío a domicilio y pago.`;
       window.location.href = `whatsapp://send?phone=${TEL}&text=${encodeURIComponent(m)}`;
     }
-            function add(i) {
-      const f = cart.find(x => x.i === i);
-      if (f) f.c++; else cart.push({ i, c: 1 });
-      upd();
-      const t = document.getElementById("toast");
-      if (t) { t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1500); }
-    }
-
-    function qty(i, d) {
-      const idx = cart.findIndex(x => x.i === i);
-      if (idx > -1) {
-        cart[idx].c += d;
-        if (cart[idx].c <= 0) cart.splice(idx, 1);
-        upd();
-      }
 
     function toggleCart() {
       const m = document.getElementById("cart-modal") || document.getElementById("cartModal");
       if (m) m.classList.toggle("open");
     }
+     filtrar();
   </script>
 </body>
 </html>
