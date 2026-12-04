@@ -345,10 +345,13 @@
       window.location.href = `whatsapp://send?phone=${TEL}&text=${encodeURIComponent(m)}`;
     }
 
-    function toggleCart() {
-      const m = document.getElementById("cart-modal") || document.getElementById("cartModal");
+        function toggleCart() {
+      const m = document.getElementById("cart-modal") 
+             || document.getElementById("cartModal") 
+             || document.getElementById("modal") 
+             || document.querySelector(".modal");
       if (m) m.classList.toggle("open");
-    }
+        }
      filtrar();
   </script>
 </body>
