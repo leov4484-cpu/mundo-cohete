@@ -429,56 +429,59 @@
       if (m) m.classList.toggle("open");
         }
      filtrar();
-            // Animación de fuegos artificiales en el fondo
-    const cvs = document.getElementById("bg-fireworks");
-    const ctx = cvs.getContext("2d");
-    let w, h, parts = [];
-    const colores = ["#ff5500", "#ffcc00", "#ff2a6d", "#05d9e8", "#a855f7", "#25D366"];
+    (function() {
+      const cvs = document.getElementById("bg-fireworks");
+      if (!cvs) return;
+      const ctx = cvs.getContext("2d");
+      let w, h, parts = [];
+      const colores = ["#ff5500", "#ffcc00", "#ff2a6d", "#05d9e8", "#a855f7", "#25D366"];
 
-    function resize() {
-      w = cvs.width = window.innerWidth;
-      h = cvs.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    function crearExplosion() {
-      const x = Math.random() * w;
-      const y = Math.random() * (h * 0.55) + 40;
-      const color = colores[Math.floor(Math.random() * colores.length)];
-      for (let i = 0; i < 36; i++) {
-        const ang = (Math.PI * 2 / 36) * i;
-        const vel = Math.random() * 3.2 + 1.2;
-        parts.push({ x, y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, alpha: 1, color });
+      function resize() {
+        w = cvs.width = window.innerWidth;
+        h = cvs.height = window.innerHeight;
       }
-    }
+      window.addEventListener("resize", resize);
+      resize();
 
-    function animarFuegos() {
-      ctx.fillStyle = "rgba(9, 10, 15, 0.22)";
-      ctx.fillRect(0, 0, w, h);
-      if (Math.random() < 0.035) crearExplosion();
-
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.04; // gravedad suave
-        p.alpha -= 0.016;
-        if (p.alpha <= 0) {
-          parts.splice(i, 1);
-        } else {
-          ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-          ctx.fill();
+      function crearExplosion() {
+        const x = Math.random() * (w * 0.8) + (w * 0.1);
+        const y = Math.random() * (h * 0.5) + 50;
+        const color = colores[Math.floor(Math.random() * colores.length)];
+        for (let i = 0; i < 45; i++) {
+          const ang = (Math.PI * 2 / 45) * i;
+          const vel = Math.random() * 4 + 1.5;
+          parts.push({ x, y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, alpha: 1, color });
         }
       }
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(animarFuegos);
-    }
-    animarFuegos();
-        
+
+      crearExplosion();
+
+      function animarFuegos() {
+        ctx.fillStyle = "rgba(9, 10, 15, 0.2)";
+        ctx.fillRect(0, 0, w, h);
+        if (Math.random() < 0.05) crearExplosion();
+
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.alpha -= 0.014;
+          if (p.alpha <= 0) {
+            parts.splice(i, 1);
+          } else {
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animarFuegos);
+      }
+      animarFuegos();
+    })();       
   </script>
 </body>
 </html>
