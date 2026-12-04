@@ -43,7 +43,7 @@
     .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
     .card-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.2rem; flex-grow: 1; }
     .card-foot { display: flex; justify-content: space-between; align-items: center; }
-    .price { font-size: 1.2rem; font-weight: 800; color: var(--gold); }
+    .price { font-size: 1.55rem; font-weight: 900; color: var(--gold); line-height: 1.1; }
     .add-btn { background: #262b3d; color: #fff; border: 1px solid #555; padding: 0.55rem 0.9rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
     .step { background: var(--card); padding: 1.5rem; border-radius: 14px; text-align: center; border: 1px solid #252a3a; }
@@ -213,15 +213,16 @@
             <div class="card-desc">${item.d}</div>
             <div class="card-foot">
               <div>
-                ${item.off ? `
-                  <div style="margin-bottom:2px;">
-                    <span style="background:#25D366; color:#000; font-size:0.72rem; font-weight:900; padding:2px 6px; border-radius:4px;">${item.off}% OFF</span>
-                    <span style="text-decoration:line-through; color:var(--muted); font-size:0.8rem; margin-left:4px;">$${item.p.toLocaleString('es-AR')}</span>
+                                ${item.off ? `
+                  <div style="margin-bottom:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span style="background:#25D366; color:#000; font-size:0.9rem; font-weight:900; padding:3px 8px; border-radius:6px;">${item.off}% OFF</span>
+                    <span style="text-decoration:line-through; color:var(--muted); font-size:1.05rem; font-weight:700;">$${item.p.toLocaleString('es-AR')}</span>
                   </div>
                   <span class="price">$${Math.round(item.p * (1 - item.off / 100)).toLocaleString('es-AR')}</span>
                 ` : `
                   <span class="price">$${item.p.toLocaleString('es-AR')}</span>
                 `}
+                
               </div>
               <button class="add-btn" onclick="add(${i})">+ Agregar</button>
             </div>
@@ -301,8 +302,8 @@
 
       const totFinal = subtotal >= 200000 ? Math.round(subtotal * 0.95) : subtotal;
       document.getElementById("total").innerHTML = subtotal >= 200000
-        ? `<span style="text-decoration:line-through; color:var(--muted); font-size:0.95rem; margin-right:6px;">$${subtotal.toLocaleString('es-AR')}</span>$${totFinal.toLocaleString('es-AR')}`
-        : `$${totFinal.toLocaleString('es-AR')}`;
+        ? `<span style="text-decoration:line-through; color:var(--muted); font-size:1.15rem; margin-right:8px;">$${subtotal.toLocaleString('es-AR')}</span><span style="font-size:1.5rem; color:var(--gold);">$${totFinal.toLocaleString('es-AR')}</span>`
+        : `<span style="font-size:1.5rem; color:var(--gold);">$${totFinal.toLocaleString('es-AR')}</span>`;
 
       document.getElementById("cart-list").innerHTML = cart.length ? cart.map(x => {
         const prod = items.at(x.i);
@@ -310,16 +311,17 @@
         return `
         <div class="cart-item">
           <div>
-            <strong>${prod.n}</strong> ${prod.off ? `<span style="color:#25D366; font-size:0.75rem; font-weight:bold;">(${prod.off}% OFF)</span>` : ''}<br>
-            <span style="color:var(--gold);">$${(unit * x.c).toLocaleString('es-AR')}</span>
+            <strong style="font-size:1.05rem;">${prod.n}</strong> ${prod.off ? `<span style="background:#25D366; color:#000; font-size:0.8rem; font-weight:900; padding:2px 6px; border-radius:4px; margin-left:4px;">${prod.off}% OFF</span>` : ''}<br>
+            <span style="color:var(--gold); font-size:1.25rem; font-weight:900;">$${(unit * x.c).toLocaleString('es-AR')}</span>
           </div>
           <div>
             <button class="qty-btn" onclick="qty(${x.i}, -1)">-</button>
-            <span style="margin:0 6px; font-weight:bold;">${x.c}</span>
+            <span style="margin:0 8px; font-weight:bold; font-size:1.1rem;">${x.c}</span>
             <button class="qty-btn" onclick="qty(${x.i}, 1)">+</button>
           </div>
         </div>`;
       }).join('') : '<p style="color:var(--muted); text-align:center; margin-top:2rem;">Tu carrito est&aacute; vac&iacute;o.</p>';
+      
     }
 
     function enviarWA() {
