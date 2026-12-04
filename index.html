@@ -18,9 +18,6 @@
       pointer-events: none;
     }
     nav, header, section, footer { position: relative; z-index: 1; }
-  </style>
-</head>
-<body>
   <canvas id="bg-fireworks"></canvas>
   
     nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; background: #0d0f17; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #222; }
@@ -142,6 +139,9 @@
   </style>
 </head>
 <body>
+  <canvas id="bg-fireworks"></canvas>
+  <nav>
+    <a href="#" class="logo">🚀 MUNDO <span>COHETE</span></a>
   <nav>
     <a href="#" class="logo">&#128640; MUNDO <span>COHETE</span></a>
     <button class="cart-btn" onclick="toggleCart()">&#128722; Carrito (<span id="count">0</span>)</button>
