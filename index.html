@@ -20,9 +20,41 @@
     nav, header, section, footer { position: relative; z-index: 1; }
   <canvas id="bg-fireworks"></canvas>
   
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; background: #0d0f17; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #222; }
-    .logo { font-size: 1.25rem; font-weight: 900; color: #fff; text-decoration: none; }
+     nav { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 1rem 4%; 
+      background: rgba(13, 15, 23, 0.92); 
+      backdrop-filter: blur(8px);
+      position: sticky; 
+      top: 0; 
+      z-index: 10; 
+      border-bottom: 1px solid #222; 
+      gap: 1.5rem;
+    }
+    .logo { 
+      font-size: 1.65rem; 
+      font-weight: 900; 
+      color: #fff; 
+      text-decoration: none; 
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
     .logo span { color: var(--accent); }
+    .cart-btn { 
+      margin-left: auto;
+      background: var(--accent); 
+      color: #fff; 
+      border: none; 
+      padding: 0.65rem 1.1rem; 
+      border-radius: 50px; 
+      font-weight: 800; 
+      cursor: pointer; 
+      font-size: 0.92rem; 
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
     .cart-btn { background: var(--accent); color: #fff; border: none; padding: 0.6rem 1.1rem; border-radius: 50px; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
     .hero { text-align: center; padding: 3rem 5% 2rem; max-width: 800px; margin: 0 auto; }
     .badge { display: inline-block; background: rgba(255,85,0,0.15); color: var(--accent); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; border: 1px solid var(--accent); }
