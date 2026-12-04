@@ -152,6 +152,49 @@
       font-weight: 700; 
       cursor: pointer; 
     }
+        /* Tarjeta destacada para Combos */
+    .card.combo-destacado {
+      grid-column: 1 / -1; /* ocupa todo el ancho de las 3 columnas juntas */
+      border: 2px solid var(--gold);
+      background: linear-gradient(145deg, #1b1824, #131620);
+      box-shadow: 0 0 18px rgba(255, 204, 0, 0.25);
+    }
+    .card.combo-destacado .card-img-wrap,
+    .card.combo-destacado img {
+      height: 170px;
+    }
+    .card.combo-destacado .card-title {
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+    .card.combo-destacado .card-desc {
+      -webkit-line-clamp: unset; /* muestra toda la lista de artículos sin cortar */
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+    .card.combo-destacado .price {
+      font-size: 1.4rem;
+    }
+    .card.combo-destacado .add-btn {
+      background: var(--accent);
+      border-color: var(--gold);
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+    }
+    .combo-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--gold);
+      color: #000;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 6px;
+      z-index: 2;
+      text-transform: uppercase;
+    }
+    
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
     .step { background: var(--card); padding: 1.5rem; border-radius: 14px; text-align: center; border: 1px solid #252a3a; }
     .step-num { width: 38px; height: 38px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; margin: 0 auto 0.8rem; }
@@ -292,9 +335,12 @@
       { n: "Torta 48 Perlas x4 unid.", d: "48 disparos de luces y estruendo.", p: 6500, f: "48-perlas.jpg", v: "48-perlas.mp4" },
       { n: "Volcán Lluvia Plateada x6 unid.", d: "Pack por 6 unidades. Fuente de chispas plateadas de gran altura.", p: 28000, f: "volcan-lluvia-plateada.jpg", v: "Volcan-efecto.mp4" },
       { n: "Remolino de Luces x1 unid.", d: "Giratorio luminoso multicolor para fijar en poste o pared.", p: 3000, f: "remolino-de-luces.jpg", v: "remolino-efecto.jpg" },
-      { n: "Espuma Nashville x24 unid.", d: "Pack cerrado por 24 unidades de espuma en aerosol para fiestas y carnaval.", p: 48000, f: "espuma-nashville.jpg" }
+      { n: "Espuma Nashville x24 unid.", d: "Pack cerrado por 24 unidades de espuma en aerosol para fiestas y carnaval.", p: 48000, f: "espuma-nashville.jpg" },
+      { n: "Combo Sugerido para Arrancar", d: "Incluye: 4 Fósforo Cohete x40, 2 Floreritos x20, 1 Estallos Cash Boom x40, 1 Candela 20 tiros x6, 3 packs Cañitas x12, 2 Bengalitas colores x5, 1 Abejita giratoria x12 y 1 pack Estrellitas 10x10.", p: 0, f: "combo-arrancar.jpg", combo: true }
+
     ];
-        items.sort((a, b) => a.n.localeCompare(b.n, 'es'));    
+        items.sort((a, b) => (b.combo ? 1 : 0) - (a.combo ? 1 : 0) || a.n.localeCompare(b.n, 'es'));
+        
        let cart = [];
     const YT_EMBED = "https:" + "//://youtube-nocookie.com";
     const YT_WATCH = "https:" + "//://youtube.com";
@@ -311,11 +357,13 @@
       const q = norm(document.getElementById("buscador").value.trim());
       const res = items.map((item, i) => ({ item, i })).filter(x => norm(x.item.n + " " + x.item.d).includes(q));
       document.getElementById("grid").innerHTML = res.length ? res.map(({ item, i }) => `
-        <div class="card">
-          <div style="position:relative;">
-            <img src="${item.f}" onerror="this.src='${RESP}'" onclick="verImg(${i})" style="display:block; cursor:pointer;">
-            ${item.v ? `<button onclick="verVid(${i})" style="position:absolute; bottom:10px; right:10px; background:rgba(0,0,0,0.88); color:#ffcc00; border:1px solid #ffcc00; padding:0.4rem 0.85rem; border-radius:50px; font-weight:800; font-size:0.8rem; cursor:pointer;">&#9654; Ver muestra</button>` : ''}
-         </div>
+             <div class="card ${item.combo ? 'combo-destacado' : ''}">
+       <div class="card-img-wrap" onclick="verImg(${i})">
+         ${item.combo ? '<span class="combo-tag">🔥 PACK REVENDEDOR</span>' : ''}
+         <img src="${item.f}" onerror="this.src='${RESP}'" alt="${item.n}">
+         ${item.v ? `<button class="effect-btn" onclick="event.stopPropagation(); verVid(${i})">▶ Ver muestra</button>` : ''}
+       </div>
+       
           <div class="card-body">
             <div class="card-title">${item.n}</div>
             <div class="card-desc">${item.d}</div>
