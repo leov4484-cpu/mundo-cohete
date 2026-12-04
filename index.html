@@ -20,18 +20,17 @@
     nav, header, section, footer { position: relative; z-index: 1; }
   <canvas id="bg-fireworks"></canvas>
   
-     nav { 
+         nav { 
       display: flex; 
-      justify-content: space-between; 
       align-items: center; 
       padding: 1rem 4%; 
-      background: rgba(13, 15, 23, 0.92); 
+      padding-right: 135px; /* deja espacio libre a la derecha para el carrito */
+      background: rgba(13, 15, 23, 0.94); 
       backdrop-filter: blur(8px);
       position: sticky; 
       top: 0; 
       z-index: 10; 
       border-bottom: 1px solid #222; 
-      gap: 1.5rem;
     }
     .logo { 
       font-size: 1.65rem; 
@@ -43,19 +42,20 @@
     }
     .logo span { color: var(--accent); }
     .cart-btn { 
-      margin-left: auto;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 90;
       background: var(--accent); 
       color: #fff; 
-      border: none; 
-      padding: 0.65rem 1.1rem; 
+      border: 2px solid #090a0f; 
+      padding: 0.6rem 1rem; 
       border-radius: 50px; 
       font-weight: 800; 
       cursor: pointer; 
-      font-size: 0.92rem; 
-      white-space: nowrap;
-      flex-shrink: 0;
+      font-size: 0.9rem; 
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
-    .cart-btn { background: var(--accent); color: #fff; border: none; padding: 0.6rem 1.1rem; border-radius: 50px; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
     .hero { text-align: center; padding: 3rem 5% 2rem; max-width: 800px; margin: 0 auto; }
     .badge { display: inline-block; background: rgba(255,85,0,0.15); color: var(--accent); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; border: 1px solid var(--accent); }
     .hero h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 1rem; color: var(--gold); }
@@ -174,8 +174,8 @@
   <canvas id="bg-fireworks"></canvas>
   <nav>
     <a href="#" class="logo">🚀 MUNDO <span>COHETE</span></a>
-   <button class="cart-btn" onclick="toggleCart()">&#128722; Carrito (<span id="count">0</span>)</button>
-  </nav>
+</nav>
+     <button class="cart-btn" onclick="toggleCart()">&#128722; Carrito (<span id="count">0</span>)</button>
   <header class="hero">
     <span class="badge">🚀 MUNDO COHETE | VENTA MAYORISTA</span>
     <h1>Abastec&eacute; tu negocio y aument&aacute; tus ganancias 🎇</h1>
