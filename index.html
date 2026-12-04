@@ -369,7 +369,7 @@
             <div class="card-desc">${item.d}</div>
             <div class="card-foot">
               <div>
-                                ${item.off ? `
+                                                ${item.p > 0 ? (item.off ? `
                   <div style="margin-bottom:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                     <span style="background:#25D366; color:#000; font-size:0.9rem; font-weight:900; padding:3px 8px; border-radius:6px;">${item.off}% OFF</span>
                     <span style="text-decoration:line-through; color:var(--muted); font-size:1.05rem; font-weight:700;">$${item.p.toLocaleString('es-AR')}</span>
@@ -377,7 +377,7 @@
                   <span class="price">$${Math.round(item.p * (1 - item.off / 100)).toLocaleString('es-AR')}</span>
                 ` : `
                   <span class="price">$${item.p.toLocaleString('es-AR')}</span>
-                `}
+                `) : ''}
                 
               </div>
               <button class="add-btn" onclick="add(${i})">+ Agregar</button>
