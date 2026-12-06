@@ -197,6 +197,32 @@
       z-index: 2;
       text-transform: uppercase;
     }
+        /* Estilo para productos agotados */
+    .card.agotado {
+      opacity: 0.55;
+    }
+    .card.agotado img {
+      filter: grayscale(80%);
+    }
+    .agotado-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 6px;
+      z-index: 2;
+      text-transform: uppercase;
+    }
+    .add-btn.btn-agotado {
+      background: #1f2433;
+      color: #9ca3af;
+      border-color: #333;
+      cursor: not-allowed;
+    }
     
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
     .step { background: var(--card); padding: 1.5rem; border-radius: 14px; text-align: center; border: 1px solid #252a3a; }
@@ -358,7 +384,7 @@
       { n: "Terremoto caja x10 packs", d: "total de 50 unid.", p: 30000, f: "terremoto.jpg" },
       { n: "Bengalita x5 packs", d: "Combo de 5 packs de bengalitas.", p: 11300, f: "bengalita.jpg" },
       { n: "Estrellitas x10 packs x5 unid.", d: "10 packs de 5 estrellitas cada uno.", p: 6000, f: "estrellitas.jpg" },
-      { n: "Estrellitas x10 packs x10 unid.", d: "10 packs de 10 estrellitas cada uno.", p: 9000, f: "estrellitas.jpg" },
+      { n: "Estrellitas 10x10", d: "Pack de estrellitas.", p: 0, f: "estrellitas-10x10.jpg", agotado: true },
       { n: "Batería x40 unid.", d: "Batería de 40 disparos consecutivos.", p: 19300, f: "batería-40.jpg" },
       { n: "Batería x10 unid.", d: "Batería compacta de 10 disparos.", p: 6800, f: "batería.jpg" },
       { n: "Torta París x1 unid.", d: "10 tiros de gran apertura y color.", p: 45000, f: "torta-paris.jpg", v: "torta-Paris.mp4" },
@@ -393,9 +419,9 @@
       const q = norm(document.getElementById("buscador").value.trim());
       const res = items.map((item, i) => ({ item, i })).filter(x => norm(x.item.n + " " + x.item.d).includes(q));
       document.getElementById("grid").innerHTML = res.length ? res.map(({ item, i }) => `
-             <div class="card ${item.combo ? 'combo-destacado' : ''}">
+                  <div class="card ${item.combo ? 'combo-destacado' : ''} ${item.agotado ? 'agotado' : ''}">
        <div class="card-img-wrap" onclick="verImg(${i})">
-         ${item.combo ? '<span class="combo-tag">🔥 PACK REVENDEDOR</span>' : ''}
+         ${item.agotado ? '<span class="agotado-tag">🚫 AGOTADO</span>' : (item.combo ? '<span class="combo-tag">🔥 PACK REVENDEDOR</span>' : '')}
          <img src="${item.f}" onerror="this.src='${RESP}'" alt="${item.n}">
          ${item.v ? `<button class="effect-btn" onclick="event.stopPropagation(); verVid(${i})">▶ Ver muestra</button>` : ''}
        </div>
@@ -416,8 +442,10 @@
                 `) : ''}
                 
               </div>
-              <button class="add-btn" onclick="add(${i})">+ Agregar</button>
-            </div>
+           ${item.agotado 
+             ? `<button class="add-btn btn-agotado" disabled>Agotado</button>` 
+             : `<button class="add-btn" onclick="add(${i})">+ Agregar</button>`}
+             </div>
           </div>
         </div>
       `).join('') : '<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:2rem;">No encontramos productos con ese nombre. &iexcl;Consultanos por WhatsApp!</p>';
