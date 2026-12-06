@@ -32,13 +32,16 @@
       z-index: 10; 
       border-bottom: 1px solid #222; 
     }
-    .logo { 
-      font-size: 1.65rem; 
-      font-weight: 900; 
-      color: #fff; 
+        .logo { 
+      display: flex; 
+      align-items: center; 
       text-decoration: none; 
-      letter-spacing: 0.5px;
-      line-height: 1.1;
+    }
+    .logo img { 
+      height: 56px; /* tamaño ideal para celular sin tapar el carrito */
+      width: auto; 
+      object-fit: contain; 
+      border-radius: 8px;
     }
     .logo span { color: var(--accent); }
     .cart-btn { 
@@ -251,9 +254,9 @@
 </head>
 <body>
   <canvas id="bg-fireworks"></canvas>
-  <nav>
-    <a href="#" class="logo">🚀 MUNDO <span>COHETE</span></a>
-</nav>
+    <nav>
+    <a href="#" class="logo"><img src="logo.png" alt="MUNDO COHETE"></a>
+    </nav>
      <button class="cart-btn" onclick="toggleCart()">&#128722; Carrito (<span id="count">0</span>)</button>
   <header class="hero">
     <span class="badge">🚀 MUNDO COHETE | VENTA MAYORISTA</span>
