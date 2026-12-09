@@ -559,7 +559,7 @@
       
     }
 
-        function enviarWA() {
+    function enviarWA() {
       if (!cart.length) return alert("Agregá productos primero");
       let m = "Hola *MUNDO COHETE*! Mi pedido:\n\n";
       cart.forEach(x => {
@@ -586,7 +586,8 @@
       }
       m += `\n\nCoordinamos envío a domicilio y pago.`;
       window.location.href = `whatsapp://send?phone=${TEL}&text=${encodeURIComponent(m)}`;
-        }
+    }
+        
 
         function toggleCart() {
       const m = document.getElementById("cart-modal") 
