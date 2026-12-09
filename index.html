@@ -398,7 +398,23 @@
       { n: "Volcán Lluvia Plateada x6 unid.", d: "Pack por 6 unidades. Fuente de chispas plateadas de gran altura.", p: 28000, f: "volcan-lluvia-plateada.jpg", v: "Volcan-efecto.mp4" },
       { n: "Remolino de Luces x1 unid.", d: "Giratorio luminoso multicolor para fijar en poste o pared.", p: 3000, f: "remolino-de-luces.jpg", v: "remolino-efecto.jpg" },
       { n: "Espuma Nashville x24 unid.", d: "Pack cerrado por 24 unidades de espuma en aerosol para fiestas y carnaval.", p: 48000, f: "espuma-nashville.jpg" },
-      { n: "Combo Sugerido para Arrancar", d: "Incluye: 4 Fósforo Cohete x40, 2 Floreritos x20, 1 Estallos Cash Boom x40, 1 Candela 20 tiros x6, 3 packs Cañitas x12, 2 Bengalitas colores x5, 1 Abejita giratoria x12 y 1 pack Estrellitas 10x5.", p: 96350, f: "combo-arrancar.jpg", combo: true }
+      { n: "Combo Sugerido para Arrancar", d: "Incluye: 4 Fósforo Cohete x40, 2 Floreritos x20, 1 Estallos Cash Boom x40, 1 Candela 20 tiros x6, 3 packs Cañitas x12, 2 Bengalitas colores x5, 1 Abejita giratoria x12 y 1 pack Estrellitas 10x5.", p: 96350, f: "combo-arrancar.jpg", combo: true { 
+    n: "Combo Sugerido para Arrancar", 
+    d: "Incluye: 4 Fósforo Cohete x40, 2 Floreritos x20, 1 Estallos Cash Boom x40, 1 Candela 20 tiros x6, 3 packs Cañitas x12, 2 Bengalitas colores x5, 1 Abejita giratoria x12 y 1 pack Estrellitas 10x5.", 
+    p: 96350, 
+    f: "combo-arrancar.jpg", 
+    combo: true,
+    desglose: [
+      { c: 4, n: "Fósforo Cohete x40" },
+      { c: 2, n: "Floreritos x20" },
+      { c: 1, n: "Estallos Cash Boom x40" },
+      { c: 1, n: "Candela 20 tiros x6" },
+      { c: 3, n: "Packs de cañitas x12" },
+      { c: 2, n: "Bengalitas colores x5" },
+      { c: 1, n: "Abejita giratoria x12" },
+      { c: 1, n: "Pack Estrellitas 10x5" }
+    ]
+  }
 
     ];
         items.sort((a, b) => (b.combo ? 1 : 0) - (a.combo ? 1 : 0) || a.n.localeCompare(b.n, 'es'));
@@ -544,14 +560,20 @@
       
     }
 
-    function enviarWA() {
+        function enviarWA() {
       if (!cart.length) return alert("Agregá productos primero");
       let m = "Hola *MUNDO COHETE*! Mi pedido:\n\n";
       cart.forEach(x => {
         const prod = items.at(x.i);
         const unit = precioFinal(prod);
         const tag = prod.off ? ` [${prod.off}% OFF]` : "";
-        m += `• ${x.c}x ${prod.n}${tag} ($${unit.toLocaleString('es-AR')} c/u) = $${(unit * x.c).toLocaleString('es-AR')}\n`;
+        const precioTxt = unit > 0 ? ` ($${unit.toLocaleString('es-AR')} c/u) = $${(unit * x.c).toLocaleString('es-AR')}` : "";
+        m += `• *${x.c}x ${prod.n}*${tag}${precioTxt}\n`;
+        if (prod.desglose) {
+          prod.desglose.forEach(sub => {
+            m += `   └ ${sub.c * x.c}x ${sub.n}\n`;
+          });
+        }
       });
       const subtotal = cart.reduce((s, x) => s + (precioFinal(items.at(x.i)) * x.c), 0);
       if (subtotal >= 200000) {
@@ -560,12 +582,12 @@
         m += `\nSubtotal: $${subtotal.toLocaleString('es-AR')}`;
         m += `\n🔥 *Descuento 5% OFF: -$${desc.toLocaleString('es-AR')}*`;
         m += `\n*Total final: $${totFinal.toLocaleString('es-AR')}*`;
-      } else {
+      } else if (subtotal > 0) {
         m += `\n*Total estimado: $${subtotal.toLocaleString('es-AR')}*`;
       }
       m += `\n\nCoordinamos envío a domicilio y pago.`;
       window.location.href = `whatsapp://send?phone=${TEL}&text=${encodeURIComponent(m)}`;
-    }
+        }
 
         function toggleCart() {
       const m = document.getElementById("cart-modal") 
