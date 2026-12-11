@@ -600,7 +600,8 @@
       btn.innerText = "⏳...";
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-     const link = "https://google.com" + pos.coords.latitude + "," + pos.coords.longitude;
+       const base = "https://www.google" + ".com/maps?q=";
+          const link = base + pos.coords.latitude + "," + pos.coords.longitude;
           inputUbi.value = inputUbi.value.trim() ? `${inputUbi.value.trim()} (${link})` : link;
           btn.innerText = "✅ Listo";
         },
