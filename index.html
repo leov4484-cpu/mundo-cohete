@@ -328,6 +328,20 @@
     <div>
     <div id="promo-15" style="margin-bottom:0.8rem;"></div>
       <div class="total-row"><span>Total:</span><span id="total">$0</span></div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+      <input type="text" id="cli-nombre" placeholder="Nombre y Apellido *" style="width:100%; padding:0.65rem 0.8rem; border-radius:8px; border:1px solid #3f4763; background:#181c29; color:#fff; font-size:0.9rem; outline:none;">
+      
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="cli-ubicacion" placeholder="Dirección / Barrio *" style="flex:1; padding:0.65rem 0.8rem; border-radius:8px; border:1px solid #3f4763; background:#181c29; color:#fff; font-size:0.9rem; outline:none;">
+        <button type="button" id="btn-gps" onclick="usarGPS()" style="background:#262b3d; border:1px solid var(--gold); color:var(--gold); padding:0 0.75rem; border-radius:8px; font-weight:800; font-size:0.8rem; cursor:pointer; white-space:nowrap;">📍 GPS</button>
+      </div>
+
+      <select id="cli-pago" style="width:100%; padding:0.65rem 0.8rem; border-radius:8px; border:1px solid #3f4763; background:#181c29; color:#fff; font-size:0.9rem; outline:none;">
+        <option value="">Seleccioná forma de pago *</option>
+        <option value="Efectivo">💵 Efectivo</option>
+        <option value="Transferencia">📲 Transferencia</option>
+      </select>
+          </div>
       <button class="wa-btn" onclick="enviarWA()">Enviar pedido por WhatsApp &#128242;</button>
     </div>
   </div>
@@ -579,9 +593,40 @@
       
     }
 
+        function usarGPS() {
+      const btn = document.getElementById("btn-gps");
+      const inputUbi = document.getElementById("cli-ubicacion");
+      if (!navigator.geolocation) return alert("Tu celular no permite obtener ubicación GPS.");
+      btn.innerText = "⏳...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const link = `https://google.com{pos.coords.latitude},${pos.coords.longitude}`;
+          inputUbi.value = inputUbi.value.trim() ? `${inputUbi.value.trim()} (${link})` : link;
+          btn.innerText = "✅ Listo";
+        },
+        () => {
+          btn.innerText = "📍 GPS";
+          alert("No se pudo obtener el GPS. Escribí tu dirección o barrio manualmente.");
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
     function enviarWA() {
       if (!cart.length) return alert("Agregá productos primero");
+      
+      const nombre = document.getElementById("cli-nombre").value.trim();
+      const ubicacion = document.getElementById("cli-ubicacion").value.trim();
+      const pago = document.getElementById("cli-pago").value;
+      if (!nombre || !ubicacion || !pago) {
+        return alert("Por favor, completá tu Nombre y Apellido, Ubicación y Forma de pago antes de enviar.");
+      }
+
       let m = "Hola *MUNDO COHETE*! Mi pedido:\n\n";
+      m += `👤 *Cliente:* ${nombre}\n`;
+      m += `📍 *Ubicación:* ${ubicacion}\n`;
+      m += `💳 *Forma de pago:* ${pago}\n\n`;
+
       cart.forEach(x => {
         const prod = items.at(x.i);
         const unit = precioFinal(prod);
@@ -594,6 +639,7 @@
           });
         }
       });
+
       const subtotal = cart.reduce((s, x) => s + (precioFinal(items.at(x.i)) * x.c), 0);
       if (subtotal >= 200000) {
         const desc = Math.round(subtotal * 0.05);
@@ -604,9 +650,10 @@
       } else if (subtotal > 0) {
         m += `\n*Total estimado: $${subtotal.toLocaleString('es-AR')}*`;
       }
-      m += `\n\nCoordinamos envío a domicilio y pago.`;
+      m += `\n\nCoordinamos envío a domicilio.`;
       window.location.href = `whatsapp://send?phone=${TEL}&text=${encodeURIComponent(m)}`;
     }
+        
         
 
         function toggleCart() {
