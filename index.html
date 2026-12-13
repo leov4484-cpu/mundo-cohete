@@ -450,10 +450,11 @@
       { c: 2, n: "Candela 20 tiros x6" },
       { c: 2, n: "Terremoto x5" },
       { c: 3, n: "Volcancito Estruendoso" },
-      { c: 2, n: "Batería x40 unid." },
-        { n: "Oferta Estrellitas x50 paquetitos", d: "Super promo mayorista: 50 paquetitos de estrellitas (equivale a 5 packs de 10x5). Ideal para revender con máxima ganancia.", p: 30000, f: "estrellitas-50.jpg", off: 30 }
-    ]
-        }
+      { c: 2, n: "Batería x40 unid." }
+        ]
+        },
+      { n: "Oferta Estrellitas x50 paquetitos", d: "Super promo mayorista: 50 paquetitos de estrellitas (equivale a 5 packs de 10x5). Ideal para revender con máxima ganancia.", p: 30000, f: "estrellitas-50.jpg", off: 30 }
+      
     ];
         items.sort((a, b) => (b.combo ? 1 : 0) - (a.combo ? 1 : 0) || a.n.localeCompare(b.n, 'es'));
         
