@@ -324,6 +324,10 @@
   </footer>
   <div class="modal" id="modal">
     <div class="modal-head"><h3>Tu Carrito</h3><button class="close-btn" onclick="toggleCart()">&#10005;</button></div>
+     <div style="display:flex; gap:6px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid #252a3a;">
+      <input type="text" id="cod-pedido" placeholder="¿Tenés código de pedido? Pegalo acá" style="flex:1; padding:0.55rem 0.75rem; border-radius:8px; border:1px solid #3f4763; background:#181c29; color:#fff; font-size:0.85rem; outline:none;">
+      <button type="button" onclick="cargarCodigo()" style="background:#262b3d; border:1px solid var(--gold); color:var(--gold); padding:0 0.8rem; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;">Cargar</button>
+      </div>
     <div class="cart-list" id="cart-list"></div>
     <div>
     <div id="promo-15" style="margin-bottom:0.8rem;"></div>
@@ -612,7 +616,46 @@
         { enableHighAccuracy: true, timeout: 8000 }
       );
     }
+        function generarCodigo() {
+      const prods = cart.map(x => `${x.i}x${x.c}`).join("-");
+      const datos = [
+        document.getElementById("cli-nombre").value.trim(),
+        document.getElementById("cli-ubicacion").value.trim(),
+        document.getElementById("cli-pago").value
+      ].join("|");
+      const extra = btoa(unescape(encodeURIComponent(datos)));
+      return `MC-${prods}#${extra}`;
+    }
 
+    function cargarCodigo() {
+      const val = document.getElementById("cod-pedido").value.trim();
+      if (!val.toUpperCase().startsWith("MC-")) return alert("Código inválido. Debe empezar con MC-");
+      
+      const [parteProds, parteExtra] = val.slice(3).split("#");
+      const nuevoCart = [];
+      parteProds.toUpperCase().split("-").forEach(p => {
+        const [idx, cant] = p.split("X").map(Number);
+        if (!isNaN(idx) && !isNaN(cant) && items.at(idx) && cant > 0) {
+          nuevoCart.push({ i: idx, c: cant });
+        }
+      });
+
+      if (!nuevoCart.length) return alert("No se encontraron artículos en ese código.");
+      cart = nuevoCart;
+
+      if (parteExtra) {
+        try {
+          const [nom, ubi, pago] = decodeURIComponent(escape(atob(parteExtra))).split("|");
+          if (nom) document.getElementById("cli-nombre").value = nom;
+          if (ubi) document.getElementById("cli-ubicacion").value = ubi;
+          if (pago) document.getElementById("cli-pago").value = pago;
+        } catch (e) {}
+      }
+
+      upd();
+      document.getElementById("cod-pedido").value = "";
+      alert("✅ Pedido y datos del cliente cargados en el carrito.");
+    }
     function enviarWA() {
       if (!cart.length) return alert("Agregá productos primero");
       
@@ -624,6 +667,7 @@
       }
 
       let m = "Hola *MUNDO COHETE*! Mi pedido:\n\n";
+      m += `🆔 *Código de pedido:* ${generarCodigo()}\n`;
       m += `👤 *Cliente:* ${nombre}\n`;
       m += `📍 *Ubicación:* ${ubicacion}\n`;
       m += `💳 *Forma de pago:* ${pago}\n\n`;
