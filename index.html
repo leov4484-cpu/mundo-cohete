@@ -407,8 +407,8 @@
       { n: "Terremoto x5 unid.", d: "Pack de 5 petardos de alto impacto.", p: 4000, f: "terremoto.jpg" },
       { n: "Terremoto caja x10 packs", d: "total de 50 unid.", p: 30000, f: "terremoto.jpg" },
       { n: "Bengalita x5 packs", d: "Combo de 5 packs de bengalitas.", p: 11300, f: "bengalita.jpg", off: 45 },
-      { n: "Estrellitas x10 packs x5 unid.", d: "10 packs de 5 estrellitas cada uno.", p: 6000, f: "estrellitas.jpg" },
-      { n: "Estrellitas 10x10", d: "Pack de estrellitas.", p: 0, f: "estrellitas-10x10.jpg" },
+      { n: "Estrellitas x10 packs x5 unid.", d: "10 packs de 5 estrellitas cada uno.", p: 6000, f: "estrellitas.jpg", agotado: true },
+      { n: "Estrellitas 10x10", d: "Pack de estrellitas.", p: 10000, f: "estrellita-10x10.jpg" },
       { n: "Batería x40 unid.", d: "Batería de 40 disparos consecutivos.", p: 19300, f: "batería-40.jpg" },
       { n: "Batería x10 unid.", d: "Batería compacta de 10 disparos.", p: 6800, f: "batería.jpg" },
       { n: "Torta París x1 unid.", d: "10 tiros de gran apertura y color.", p: 45000, f: "torta-paris.jpg", v: "torta-Paris.mp4" },
@@ -459,7 +459,7 @@
       { c: 2, n: "Batería x40 unid." }
         ]
         },
-      { n: "Oferta Estrellitas x50 paquetitos", d: "Super promo mayorista: 50 paquetitos de estrellitas (equivale a 5 packs de 10x5). Ideal para revender con máxima ganancia.", p: 30000, f: "estrellita-50.jpg", off: 30 },
+      { n: "Oferta Estrellitas x50 paquetitos", d: "Super promo mayorista: 50 paquetitos de estrellitas (equivale a 5 packs de 10x5). Ideal para revender con máxima ganancia.", p: 30000, f: "estrellita-50.jpg", off: 30, agotado: true },
         { n: "Bombitas de agua BOMBUCHA Perfumados (1 pack x100 unid.)", d: "1 pack de 100 globitos de agua perfumados Dilax cada uno ($1.800 c/pack).", p: 1800, f: "bombucha-x100.jpg", agotado: true },
      ];
         items.sort((a, b) => (b.combo ? 1 : 0) - (a.combo ? 1 : 0) || a.n.localeCompare(b.n, 'es'));
